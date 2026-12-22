@@ -9,7 +9,7 @@
   if (!rootEl) return;
 
   var src = rootEl.getAttribute("data-src");
-  var base = rootEl.getAttribute("data-base") || "";
+  var base = sanitizeBasePath(rootEl.getAttribute("data-base"));
   var toolbar = document.getElementById("pick-toolbar");
   var chipsEl = document.getElementById("pick-chips");
   var addMenu = document.getElementById("add-menu");
@@ -184,6 +184,18 @@
     }
     box.appendChild(links);
     return box;
+  }
+
+  function sanitizeBasePath(raw) {
+    if (typeof raw !== "string") return "";
+    var s = raw.trim();
+    if (!s) return "";
+    if (/[\u0000-\u001F\u007F<>"'`\\]/.test(s)) return "";
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)) return "";
+    if (s.indexOf("//") === 0) return "";
+    if (s.charAt(0) !== "/") return "";
+    s = s.replace(/\/+$/, "");
+    return s;
   }
 
   function tabHref(tab) {
