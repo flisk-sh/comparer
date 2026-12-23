@@ -25,7 +25,7 @@
   --warn-text: #92400e;
   --warn-bg: rgba(245, 158, 11, 0.16);
 
-  --font-body: "Satoshi", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Flisk Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --r-pill: 999px;
@@ -42,7 +42,7 @@
   --code-bg: #0d0d13;
   --text: #ececf1;
   --muted: rgba(236, 236, 241, 0.7);
-  --faint: rgba(236, 236, 241, 0.52);
+  --faint: rgba(236, 236, 241, 0.6);
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.22);
   --accent-text: #6ee7a0;
@@ -62,7 +62,7 @@
     --code-bg: #0d0d13;
     --text: #ececf1;
     --muted: rgba(236, 236, 241, 0.7);
-    --faint: rgba(236, 236, 241, 0.52);
+    --faint: rgba(236, 236, 241, 0.6);
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.22);
     --accent-text: #6ee7a0;
@@ -87,15 +87,17 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: normal;
   font-size: 0.9375rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-  font-weight: 700;
+  font-weight: 450;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.016em;
   margin: 0;
 }
 
@@ -219,7 +221,7 @@ code { font-family: var(--font-mono); }
   gap: 0.15rem 1rem;
   padding: 0.9rem 0 0.6rem;
 }
-.top h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.top h1 { font-size: 1.25rem; }
 .top p { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
 /* Toolbar: one row. */
@@ -356,7 +358,7 @@ input[type="search"]:focus-visible {
 .tab-pick { border-style: dashed; border-color: var(--line-strong); }
 .tab-pick[aria-current="page"] { border-style: solid; border-color: var(--accent); }
 .pick-section { margin-top: 1.1rem; }
-.pick-heading { margin: 0 0 0.4rem; font-size: 1rem; letter-spacing: -0.01em; }
+.pick-heading { margin: 0 0 0.4rem; font-size: 1rem; }
 .pick-heading a { color: var(--text); text-decoration: none; }
 .pick-heading a:hover { text-decoration: underline; }
 

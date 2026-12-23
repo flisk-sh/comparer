@@ -26,12 +26,18 @@ jobs:
         run: ruby scripts/check-data.rb
       - name: Test the sitemap check
         run: python3 scripts/check_sitemap.test.py
+      - name: Test the typeface
+        run: python3 scripts/check_typeface.test.py
       - name: Build site
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - name: Check sitemap against page canonicals
         run: python3 scripts/check_sitemap.py _site
+      - name: Check every built page links Flisk Sans
+        run: python3 scripts/check_typeface.test.py
+        env:
+          SITE_DIR: _site
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
